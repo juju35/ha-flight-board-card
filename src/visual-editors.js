@@ -71,7 +71,6 @@ export class FlightBoardCardEditor extends HTMLElement {
     if (!this._hass || !this._config) return;
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
         const config = { ...ev.detail.value };
@@ -99,11 +98,15 @@ export class FlightBoardCardEditor extends HTMLElement {
     for (const k of OFF_BY_DEFAULT) if (data[k] === undefined) data[k] = false;
     this._form.hass = this._hass;
     this._form.data = data;
-    // The schema only depends on the language of its labels: not rebuilt (nor ha-form re-rendered) on every hass update.
-    const l = lang(this._hass, this._config);
-    if (this._schemaLang !== l) {
-      this._schemaLang = l;
-      this._form.schema = this._schema();
+    // The schema only depends on the language of its labels and on their texts: not set again (nor ha-form re-rendered)
+    // on every hass update, but set again once the language's translations have loaded after a first render in English
+    // (scripts/i18n-split.mjs), with a new label function so that the field names are translated again as well.
+    const schema = this._schema();
+    const key = JSON.stringify([lang(this._hass, this._config), schema]);
+    if (this._schemaKey !== key) {
+      this._schemaKey = key;
+      this._form.computeLabel = (s) => t(this._hass, this._config, s.name);
+      this._form.schema = schema;
     }
   }
 }

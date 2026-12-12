@@ -291,7 +291,7 @@ test("the editors keep the YAML minimal and the mini card's editor has the full 
   assert.ok(miniNames.includes("zoom") && !full.includes("zoom"));
 });
 
-test("the editor builds its schema again only when the language of its labels changes", () => {
+test("the editor sets its schema again only when the language of its labels or their texts change", () => {
   const ed = new fb.FlightBoardCardEditor();
   let form;
   fb.document.createElement = (tag) => {
@@ -403,4 +403,33 @@ test("the mini card's pill: the next flight's status beside its time, the board'
   assert.match(off, /<div class="l1"><span class="name">Airport<\/span><span class="chip hpill na" title="Not tracked">/);
   assert.match(off, /<div class="badge na">/);
   assert.match(off, /No airport tracked/);
+});
+
+test("the editor sets its schema and labels again once the language's translations are in", () => {
+  let form;
+  fb.document.createElement = (tag) => {
+    form = { tag, addEventListener() {} };
+    return form;
+  };
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...fb.STRINGS.fr };
+  for (const k of Object.keys(fr)) fb.STRINGS.fr[k] = fb.STRINGS.en[k];
+  try {
+    const ed = new fb.FlightBoardCardEditor();
+    ed.appendChild = () => {};
+    const config = { type: "custom:flight-board-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = mockHass();
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "language" }), fb.STRINGS.en.language);
+    Object.assign(fb.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.ok(JSON.stringify(form.schema).includes(JSON.stringify(fr.lang_auto)));
+    assert.equal(form.computeLabel({ name: "language" }), fr.language);
+  } finally {
+    Object.assign(fb.STRINGS.fr, fr);
+  }
 });
