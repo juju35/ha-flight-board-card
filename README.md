@@ -30,7 +30,7 @@ The cards are built on top of the [FlightRadar24 integration](https://github.com
 ## Features
 
 - Two cards: a full **Flight Board Card** and a compact **Flight Board Mini Card**, of type `custom:flight-board-card` and `custom:flight-board-mini-card`
-- The illustration is the header: sky, hills, a terminal with its windows, a control tower with its blinking red beacon, an orange windsock waving in the wind, the sun or the moon, drifting clouds, and a runway with its markings and pulsing edge lights
+- The illustration is the header: sky, hills, a glass terminal with a sign in the colour of the board's status, a plane at the gate and a luggage cart, a control tower with its blinking red beacon, an orange windsock waving in the wind, the sun or the moon, drifting clouds, and a runway with its markings and pulsing edge lights
 - A detailed plane (white fuselage, blue cheatline, orange tail, windows, engine) rolls down the runway and **takes off** on the Departures tab, or comes down, **lands** and rolls out on the Arrivals tab; the animation starts again when you switch tabs
 - **Night mode** of the illustration: midnight-blue sky, stars, moon, the terminal and the tower lit in amber, the runway lights fully on, white header texts; shown when Home Assistant uses a dark theme (a light theme keeps the day picture after sunset), or forced with `illustration_theme`
 - Header with the airport code (or your title) and the board's statistics: « 7 flights · 92 % on time · avg +8 min », from the integration's statistics sensors when they have values, else computed from the listed flights
@@ -249,7 +249,7 @@ Flights that have departed or landed, or whose time is more than an hour gone, a
 
 ### Illustration
 
-The banner is drawn in SVG and CSS, with no picture: the scenery keeps the right part of the header and is never under the texts. Every animation lasts a divisor of the plane's 8-second cycle. The scenery is left out on a very narrow card (below about 300 px, 280 px for the mini card), where the sky and the runway stay.
+The banner is drawn in SVG and CSS, with no picture: the scenery keeps the right part of the header and fades in after the texts. Every animation lasts a divisor of the plane's 8-second cycle. The scenery is left out on a very narrow card (below about 300 px, 280 px for the mini card), where the sky and the runway stay.
 
 ### Narrow cards
 

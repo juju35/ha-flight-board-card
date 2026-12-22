@@ -6,7 +6,7 @@ import { brandBadge, esc, fmtLang, plural, svgIcon, t } from "./helpers.js";
 import { discover } from "./flightradar24-entities.js";
 import { boardFlights, boardStats, cityOf, flightInfo, flightLabel, isPast, num } from "./flights.js";
 import { inDialog, morph, textWidth, watchOutside } from "./shadow-dom-patching.js";
-import { sceneSvg } from "./illustration.js";
+import { fitScene, sceneSvg } from "./illustration.js";
 import { STYLE } from "./styles.js";
 
 export class FlightBoardCard extends HTMLElement {
@@ -152,6 +152,7 @@ export class FlightBoardCard extends HTMLElement {
         else s.removeAttribute("title");
       }
     }
+    fitScene(this.shadowRoot, ".head :is(.name, .stats span, .chip, .clock, .city, .what, .none)", 0.5);
   }
 
   _t(key, vars) {
@@ -304,10 +305,10 @@ export class FlightBoardCard extends HTMLElement {
     return `<span class="chip hpill ${st.cls}" title="${esc(text)}"><span class="dot"></span><span class="txt">${esc(text)}</span></span>`;
   }
 
-  _banner(kind, inner, extraClass = "") {
+  _banner(kind, inner, cls = "") {
     const night = this._night();
-    return `<div class="banner${night ? " night" : ""}${extraClass}">
-      ${sceneSvg(kind, night, this._run)}
+    return `<div class="banner${night ? " night" : ""}">
+      ${sceneSvg(kind, night, this._run, cls)}
       <div class="runway"><div class="marks"></div><div class="lights top"></div><div class="lights bottom"></div></div>
       ${inner}
     </div>`;
@@ -327,7 +328,7 @@ export class FlightBoardCard extends HTMLElement {
   _header(kind, board) {
     if (this._config.illustration === false)
       return `<div class="header">${this._titleBlock(kind, board)}${this._zoomButton("plain")}</div>`;
-    return this._banner(kind, `<div class="head">${this._titleBlock(kind, board)}</div>${this._zoomButton(this._night() ? "on-night" : "")}`);
+    return this._banner(kind, `<div class="head">${this._titleBlock(kind, board)}</div>${this._zoomButton(this._night() ? "on-night" : "")}`, this._boardStatus(board).cls);
   }
 
   _tabsHtml(kind) {
