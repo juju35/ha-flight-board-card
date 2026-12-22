@@ -126,7 +126,7 @@ export class FlightBoardMiniCard extends FlightBoardCard {
     const header =
       this._config.illustration === false
         ? `<div class="header plainmini">${badge}${next.html}${this._zoomButton("plain")}</div>`
-        : this._banner(kind, `${inner}${this._zoomButton(this._night() ? "on-night" : "")}`);
+        : this._banner(kind, `${inner}${this._zoomButton(this._night() ? "on-night" : "")}`, next.cls);
     return `<style>${STYLE}${MINI_STYLE}${this._config.illustration === false ? ZOOM_STYLE : ""}</style>
       <ha-card>${header}</ha-card>`;
   }

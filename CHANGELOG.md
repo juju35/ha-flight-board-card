@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn: a glass terminal with its jet bridge and a plane at the gate, a luggage cart, a taller control tower and the hills, day and night.
+- The plane that takes off or lands is larger, in the foreground. The runway lights, the beacon, the windsock and the clouds keep their animations.
+- A sign on the terminal takes the colour of the board's status: on time, delayed or cancelled.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.2.8 - 2026-12-12
 
 ### Fixes

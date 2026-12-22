@@ -82,10 +82,18 @@ const measure = async (cases) => {
         const scene = sr.querySelector(".scene");
         const head = sr.querySelector(".head");
         const sceneShown = scene && shown(scene);
-        // Texts of the header: never under the scenery (the detail button sits over its sky on purpose).
+        // Texts of the header: never under the scenery (the detail button sits over its sky on purpose). The picture
+        // fades in from --sf0, set 4 px before the end of the longest text: nothing of it shows left of there.
+        // Measured on the text itself: a title's box can be wider than what it holds, or cut it with an ellipsis.
+        const textRight = (n) => {
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          return Math.min(visible(n).right, range.getBoundingClientRect().right);
+        };
+        const fade = parseFloat(sr.querySelector(".banner")?.style.getPropertyValue("--sf0")) || 0;
         const under =
           sceneShown && head
-            ? [...head.querySelectorAll("*")].filter((n) => shown(n) && n.children.length === 0 && rect(n).right > rect(scene).left + 0.5).map((n) => n.textContent)
+            ? [...head.querySelectorAll("*")].filter((n) => shown(n) && n.children.length === 0 && textRight(n) > rect(scene).left + fade + 5).map((n) => n.textContent)
             : [];
         const name = sr.querySelector(".name, .clock");
         const badge = sr.querySelector(".head .badge, .header .badge");

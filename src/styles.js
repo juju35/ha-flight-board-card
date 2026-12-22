@@ -28,9 +28,11 @@ export const STYLE = `
             background: linear-gradient(90deg, #f1f8ff 0%, #e2f1fd 34%, #b9def8 70%, #9fd0f3 100%); }
   .banner.night { --sky-text: #ffffff; --sky-muted: rgba(255,255,255,.78);
                   background: linear-gradient(90deg, #1b2f52 0%, #15284a 36%, #0f1f3d 72%, #0a1830 100%); }
-  .banner .scene { position: absolute; right: 0; bottom: var(--runway-h); height: calc(100% - var(--runway-h));
-                   width: var(--scene-w); overflow: hidden; }
-  /* The scenery's width: up to 2.5 × its height and --scene-max of the banner; from 380 to 420 px it narrows a little
+  .banner .scene { position: absolute; right: 0; bottom: var(--runway-h); width: 230px; height: 80px; overflow: hidden;
+                   -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
+  /* Clear of the detail button, the scenery fades on both sides. */
+  .banner:has(> .zoom) .scene { right: 26px; --sf2: 20px; }
+  /* The width the texts leave the scenery (it fades in after them): up to 2.5 × its height and --scene-max of the banner; from 380 to 420 px it narrows a little
      (down to 160 px), so that a short title keeps its status pill beside it. */
   .banner { --scene-w: min(calc((var(--banner-h, 90px) - var(--runway-h)) * 2.5), var(--scene-max, 58%), max(160px, 100cqw - 220px)); }
   .runway { position: absolute; left: 0; right: 0; bottom: 0; height: var(--runway-h); background: #858c94;
@@ -77,13 +79,6 @@ export const STYLE = `
   .stats span { white-space: nowrap; }
   .stats span::before { content: "·"; display: inline-block; width: 10px; text-align: center; }
   /* Scenery colours, day and night. */
-  .scene .hill.far { fill: #a7d39f; } .scene .hill.near { fill: #86c27f; }
-  .night .scene .hill.far { fill: #1d3a4a; } .night .scene .hill.near { fill: #17303d; }
-  .scene .terminal .body { fill: #eef2f6; } .scene .terminal .roof { fill: #b3bfcb; } .scene .terminal .trim { fill: #c9d2db; }
-  .night .scene .terminal .body { fill: #2a3646; } .night .scene .terminal .roof { fill: #3a4759; } .night .scene .terminal .trim { fill: #344154; }
-  .scene .tower .body { fill: #e3e8ed; } .scene .tower .cab { fill: #5d6b7a; } .scene .tower .cap { fill: #4a5563; }
-  .night .scene .tower .body { fill: #303c4b; } .night .scene .tower .cab { fill: #232d3a; } .night .scene .tower .cap { fill: #1c2530; }
-  .scene .clouds { fill: #ffffff; opacity: .92; } .night .scene .clouds { opacity: .1; }
   .scene .stars { fill: #ffffff; opacity: .85; }
   /* ── Animations (each one a divisor of the plane's 8 s) ── */
   .scene .beacon, .scene .beacon-glow { animation: fb-blink 1s steps(1, end) infinite; }
@@ -93,9 +88,9 @@ export const STYLE = `
   .scene .cloud.c2 { animation-delay: -2s; animation-direction: alternate-reverse; }
   .scene .stars .tw { animation: fb-twinkle 4s ease-in-out infinite; }
   .scene .stars .tw:nth-child(2n) { animation-delay: -2s; }
-  .scene .plane.dep { transform: translate(128px, 52px) rotate(-13deg); animation: fb-takeoff 8s linear infinite; }
+  .scene .plane.dep { transform: translate(110px, 42px) rotate(-13deg); animation: fb-takeoff 8s linear infinite; }
   .scene .plane.dep .gear { animation: fb-gear 8s linear infinite; }
-  .scene .plane.arr { transform: translate(52px, 70px) rotate(5deg); animation: fb-landing 8s linear infinite; }
+  .scene .plane.arr { transform: translate(36px, 52px) rotate(5deg); animation: fb-landing 8s linear infinite; }
   @keyframes fb-blink { 0% { opacity: 1; } 50% { opacity: .15; } }
   @keyframes fb-pulse { 0%, 100% { opacity: .35; } 50% { opacity: .8; } }
   @keyframes fb-pulse-night { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
@@ -107,9 +102,9 @@ export const STYLE = `
     6% { transform: translate(-14px, 80px) rotate(0deg); opacity: 1; animation-timing-function: ease-in; }
     44% { transform: translate(72px, 80px) rotate(0deg); }
     52% { transform: translate(98px, 78.5px) rotate(-11deg); }
-    68% { transform: translate(146px, 58px) rotate(-14deg); }
-    82% { transform: translate(214px, 30px) rotate(-14deg); opacity: 1; }
-    83%, 100% { transform: translate(220px, 28px) rotate(-14deg); opacity: 0; }
+    68% { transform: translate(140px, 58px) rotate(-17deg); }
+    82% { transform: translate(208px, 26px) rotate(-17deg); opacity: 1; }
+    83%, 100% { transform: translate(214px, 24px) rotate(-17deg); opacity: 0; }
   }
   @keyframes fb-gear { 0%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }
   @keyframes fb-landing {
@@ -123,6 +118,7 @@ export const STYLE = `
   @media (prefers-reduced-motion: reduce) {
     .scene *, .runway .lights { animation: none !important; }
   }
+  @container (max-width: 340px) { .banner .scene { width: 172px; height: 60px; } }
   /* A narrow card keeps the sky and the runway for its texts: no scenery. */
   @container (max-width: 300px) {
     .banner .scene { display: none; }
