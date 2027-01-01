@@ -56,6 +56,7 @@ export default {
   show_airline: "Име на авиокомпанията",
   show_aircraft: "Тип самолет",
   show_stats: "Статистика",
+  animations: "Анимации",
   illustration: "Илюстрация",
   illustration_theme: "Тема на илюстрацията",
   theme_auto: "Автоматично (следва темата)",

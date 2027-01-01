@@ -58,6 +58,7 @@ export default {
   show_airline: "Ime prevoznika",
   show_aircraft: "Tip letala",
   show_stats: "Statistika",
+  animations: "Animacije",
   illustration: "Ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",

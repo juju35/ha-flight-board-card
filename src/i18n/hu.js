@@ -56,6 +56,7 @@ export default {
   show_airline: "Légitársaság neve",
   show_aircraft: "Repülőgép típusa",
   show_stats: "Statisztika",
+  animations: "Animációk",
   illustration: "Illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

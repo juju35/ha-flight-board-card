@@ -5,7 +5,7 @@ import { lang, t } from "./helpers.js";
 import { PLATFORM } from "./flightradar24-entities.js";
 
 // Options on by default (left out of the YAML while on), and off by default (left out while off).
-export const ON_BY_DEFAULT = ["show_departures", "show_arrivals", "show_stats", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_departures", "show_arrivals", "show_stats", "illustration", "animations", "zoom"];
 export const OFF_BY_DEFAULT = ["show_past", "show_airline", "show_aircraft"];
 export const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["sr", "Српски"], ["sr-Latn", "Srpski (latinica)"],
@@ -31,7 +31,7 @@ export class FlightBoardCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_departures", "show_arrivals", "show_stats", "show_past", "show_airline", "show_aircraft", "illustration"];
+    const toggles = ["show_departures", "show_arrivals", "show_stats", "show_past", "show_airline", "show_aircraft", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     return [
       { name: "departures_entity", selector: { entity: { domain: "sensor", integration: PLATFORM } } },
