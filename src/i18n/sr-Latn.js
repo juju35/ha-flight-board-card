@@ -57,6 +57,7 @@ export default {
   show_airline: "Naziv avio-kompanije",
   show_aircraft: "Tip aviona",
   show_stats: "Statistika",
+  animations: "Animacije",
   illustration: "Ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Automatski (prati temu)",

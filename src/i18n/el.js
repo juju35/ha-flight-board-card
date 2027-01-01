@@ -56,6 +56,7 @@ export default {
   show_airline: "Όνομα αεροπορικής",
   show_aircraft: "Τύπος αεροσκάφους",
   show_stats: "Στατιστικά",
+  animations: "Κινούμενα σχέδια",
   illustration: "Εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

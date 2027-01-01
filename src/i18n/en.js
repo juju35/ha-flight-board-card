@@ -56,6 +56,7 @@ export default {
   show_airline: "Airline name",
   show_aircraft: "Aircraft type",
   show_stats: "Statistics",
+  animations: "Animations",
   illustration: "Illustration",
   illustration_theme: "Illustration theme",
   theme_auto: "Automatic (follows the theme)",

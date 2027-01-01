@@ -57,6 +57,7 @@ export default {
   show_airline: "Aviokompānijas nosaukums",
   show_aircraft: "Lidmašīnas tips",
   show_stats: "Statistika",
+  animations: "Animācijas",
   illustration: "Ilustrācija",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski (seko tēmai)",

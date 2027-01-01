@@ -56,6 +56,7 @@ export default {
   show_airline: "Flyselskabets navn",
   show_aircraft: "Flytype",
   show_stats: "Statistik",
+  animations: "Animationer",
   illustration: "Illustration",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatisk (følger temaet)",

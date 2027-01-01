@@ -58,6 +58,7 @@ export default {
   show_airline: "Názov leteckej spoločnosti",
   show_aircraft: "Typ lietadla",
   show_stats: "Štatistiky",
+  animations: "Animácie",
   illustration: "Ilustrácia",
   illustration_theme: "Téma ilustrácie",
   theme_auto: "Automaticky (podľa témy)",
